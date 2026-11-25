@@ -49,3 +49,45 @@ or a dependency of something else in scope. Examples from the samples:
   POS stock, custom approval logic, advertisements from Social Marketing, unsupported
   payroll states/forms, and so on.
 - A canned response that only partly solves the stated requirement.
+
+## Learned from final SOWs (user's own corrections)
+Source: Super Bird Creations SOW, my filled draft vs. the user's final (2026-11-25).
+The user kept ~95% of the draft unchanged. Corrections:
+
+- **"Unspecified" / not discussed → `Not in scope.`** Do not infer a Yes from other rows
+  (3-way matching was marked "unspecified"; I answered Yes, the user changed it to
+  `Not in scope.`).
+- **"Are there any other requirements…?" → "No" → `Not in scope.`**, not the master's
+  `Nothing to Implement`. D blank.
+- **Standard features with no canned text are answered, not flagged.** Write one short
+  BSA-style sentence and set D = `Standard`. Examples the user wrote:
+  - Year-end cycle counts → `BSA to train on setting cycle count frequency per storage
+    location, cycle counts, and applying inventory adjustments.`
+  - Requirement already answered in another row → `Landed costs are covered natively,
+    solutions at row 41.`
+  Green is only for development/customization or truly unsupported needs.
+- **Partial canned answer for a standard need → append a short standard sentence and
+  mark `Standard`**, don't flag. E.g. Amazon connector text, a blank line, then for
+  CSV-imported web orders (Shift4Shop): `BSA to provide import template and training for
+  client to import orders from Shift4Shop via a CSV or Excel file. No integration in
+  scope. Note these orders will need to be confirmed, deliveries validated, invoices
+  created, and payment created for full processing of these orders. Each of these
+  workflows can be performed in a batch, BSA to train.`
+- **Small clarifications on canned text are fine:** `System currency to be used for all
+  purchases & sales (USD)`; `Not in scope, landed costs only in inventory.` when a
+  "No" needs a reason that points elsewhere.
+- **Set expectations where Odoo doesn't do what the client imagines.** On material-usage
+  forecasting the user appended to the standard reporting text: `Note: Odoo does not
+  forecast for material usage, all Odoo forecasting is based on real demand from
+  Manufacturing. BSA to train on the inventory reports and forecasting methods…`
+  Don't claim the replenishment "i" icon covers usage-based forecasting.
+- **Column D:** blank when the answer configures nothing (e.g. the "only inventory
+  administrators can post adjustments" access-rights text), and on rows the user moved
+  to a later phase (Helpdesk → Phase 2). Trailing spaces in the user's "Standard " are
+  incidental; keep writing `Standard`.
+- **Accepted as drafted (keep doing):** `Configure 2 warehouses`; `Enable 3-step
+  delivery on warehouse`; Yes + blank line + Alternate/No combos (reordering suggestions,
+  v20 packaging barcodes, MPS); dropping the "Note for Presales BSAs" paragraph on the
+  payroll tax-forms row; `[STATE]` → state name; answering Phase-2/optional items
+  (assets, expenses, payroll) with the Yes text; `Not in scope.` for explicit No/optional-
+  out items.

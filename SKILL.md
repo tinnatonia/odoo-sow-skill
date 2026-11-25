@@ -63,11 +63,12 @@ For every question row, use the matched master entry from `read_sow.py` (check
 | Column B says | Column C | Column D |
 |---|---|---|
 | Blank (section never filled in) | Leave blank | Leave blank |
-| "No", "N/A", "None", "Not discussed", "TBD", "Not in scope", or otherwise declines | `Not in scope.` (unless the item is still a baseline or dependency, see style guide) | Blank |
+| "No", "N/A", "None", "Not discussed", "TBD", "unspecified", "Not in scope", or otherwise declines | `Not in scope.` (unless the item is still a baseline or dependency, see style guide) | Blank |
 | Needs the feature and the canned response solves it | Master **Standard 'Yes'** text, verbatim | `Standard` |
 | Simpler/baseline need, unknown, or the "No/Standard" variant fits better | Master **Unknown / No / Standard** text, verbatim | `Standard` |
 | Needs extra info the master gives in Alternate Responses | Chosen response, then a blank line, then the **Alternate** text, verbatim | `Standard` |
-| Not covered by any canned response, or clearly a development/customization | The canned text for the standard part if one applies, otherwise leave C blank. **Fill C green.** Never write a custom or development solution in the SOW. | Blank |
+| A **standard** Odoo feature the master has no canned text for (often the "Other requirements" rows), or a canned response that covers only part of a standard need | A short, plain standard solution in the user's voice (see style guide, "Learned from final SOWs"), or a cross-reference to the row that already answers it. Append it after the canned text when both apply. Not green. | `Standard` |
+| Clearly a development/customization | The canned text for the standard part if one applies, otherwise leave C blank. **Fill C green.** Never write a custom or development solution in the SOW. | Blank |
 
 Rules:
 - **Never modify canned text.** Only replace explicit placeholders (`COUNTRY`, `___`,
