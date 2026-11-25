@@ -17,6 +17,12 @@ lot from the benchmarks below, flag it to her, don't fix it.
   `estimate 75 with NO SAFETY BUFFER`. **Only these indicated items become risks / out
   of scope bullets.**
 - A block may be repeated under `REVISED AFTER CLIENT RESPONSES`; the latest block wins.
+- Julia sometimes sends a **screenshot** of the block instead of the file. A blank PM cell
+  (e.g. the last app row) usually means the formula wasn't copied down: compute base × 1.3,
+  use it, and mention it in chat.
+- Her notes are usually close to client-ready. Use her wording, fix typos, turn
+  internal references (e.g. "rows 55, 61") into feature names plus the row numbers, and
+  add a bold lead-in. One note = one bullet; a comma list of out-of-scope apps stays one bullet.
 
 ## Math
 - Calculated total = Σ(base × 1.3) + Σ(dev hours).
@@ -37,28 +43,28 @@ lot from the benchmarks below, flag it to her, don't fix it.
 |---|---|---|---|
 | Purchase | 12–14 | 6–17 | Higher with approvals, landed costs, certifications |
 | Inventory | 15 | 8–35 | 20–25 with large SKU counts (10k), multi-step, many locations; 35 = 4-company group |
-| Sales | 15 | 5–22 | 20 with webform/eComm/Shopify; 22 with Amazon connector; connectors counted in Sales |
-| Accounting | 25–28 | 15–35 | 25 for simple single-company/single-currency books; 15–20 phase 2 / light; 30–35 complex |
-| CRM | 5–8 | 4–12 | 5 minimum for light CRM (often Phase 2); 10–12 with website/web form |
+| Sales | 15 | 5–22 | 17 with Studio SO-report changes + follow-up automations (SBSE); 20 with webform/eComm/Shopify; 22 with Amazon connector; connectors counted in Sales |
+| Accounting | 25–28 | 15–35 | 25 for single-company books, even with unconfirmed multi-currency, milestone billing, bank rec and credit notes (SBSE); 15–20 phase 2 / light; 30–35 complex |
+| CRM | 5–8 | 4–12 | 5 minimum for light CRM (often Phase 2); 7 with lost reasons + mail plugin + department teams (SBSE); 10–12 with website/web form |
 | Barcode | 5 | 3–6 | 6 with RFID |
 | Quality | 5–6 | 5–12 | 10–12 with heavy certification/quality requirements |
 | Manufacturing | 30 | 5–40 | 5 = BoM/subcontracting only; 35–40 = MPS or full shop floor |
 | Invoicing | 8 | 5–10 | Used instead of Accounting |
-| Project | 5–6 | 4–10 | |
-| Timesheets | 2–3 | 2–3 | |
-| Planning / Field Service | 5–6 | 5–6 | |
+| Project | 5–6 | 4–10 | 10 when projects are the core of the business: several department workflows, milestones, budget vs actual, portal sharing (SBSE) |
+| Timesheets | 2–3 | 2–4 | 4 with weekly approvals, reminders and a payroll export (SBSE) |
+| Planning / Field Service | 5–6 | 5–9 | 9 for Field Service + Planning together with site visits, worksheets, check-in/out (SBSE) |
 | Employees | 2 | 2 | Always 2 |
 | Attendance | 3 | 2–3 | |
 | Time Off | 3–4 | 2–4 | |
-| Expenses | 5–8 | 4–8 | 8 at Super Bird |
+| Expenses | 5–8 | 4–8 | 8 at Super Bird; 6 with project tagging + re-invoicing (SBSE) |
 | Payroll | 20–25 | 15–25 | 25 with hourly + salaried + overtime (Super Bird); "Payroll at 50 flat" for a 4-company group |
-| Dashboards | 2–5 | 1–5 | |
+| Dashboards | 2–5 | 1–5 | 5 when dashboards are a big ask but the client builds them (BSA trains/supports only) (SBSE) |
 | Helpdesk | 6–10 | 6–10 | 10 at Super Bird even with alias-only, no SLA |
 | POS | 15 | 14–17 | |
 | Marketing (email/social/SMS/automation) | 12–16 | 12–16 | |
 | Email servers / domains | 4–5 | 2–8 | |
 | Website / eComm setup | 15 | 10–16 | Web design estimated separately |
-| Maintenance, Repairs, Fleet, Appraisals, PLM, Rental | 5 | 5–8 | |
+| Maintenance, Repairs, Fleet, Appraisals, PLM, Rental | 5 | 5–8 | Fleet 5 with company cars + odometer/services (SBSE) |
 | Products, Events | 10 | — | single data points |
 
 ## Email patterns from the sent samples (beyond the template)
@@ -110,3 +116,39 @@ Pet-toy manufacturer, 1 company, US/Colorado, MPS, Amazon + Shift4Shop CSV, payr
   - Out of scope **Integration with Shift4Shop**: only order data import training and
     support in scope.
   - Not used: Avatax/tax, MPS, data migration volume, payroll licensing.
+
+### Groupe SBSE – ANFRA (2026-11-25)
+Montreal engineering consulting firm (project-based services, 5 departments, staff across
+Canada). 1 company, no phasing, no development. Payroll stays in Nethris. Julia's final block
+(sent as a screenshot):
+
+| App | Base | × 1.3 | Note |
+|---|---|---|---|
+| Purchase | 14 | 18.2 | Amount-based approvals (Studio), RFQ comparison for 3 quotes, every PO tied to a project |
+| CRM | 7 | 9.1 | Lost reasons, mail plugin, department-based teams |
+| Sales | 17 | 22.1 | Studio SO report + follow-up automations; milestone billing |
+| Dashboards | 5 | 6.5 | Heavy governance-dashboard asks; client builds, BSA trains/supports |
+| Accounting | 25 | 32.5 | CA, COA import, multi-currency (unconfirmed), bank rec, credit notes, auto follow-ups |
+| Project | 10 | 13 | Core of the business: department workflows, milestones, budget vs actual, sharing |
+| Timesheets | 4 | 5.2 | Weekly approvals, reminders, export for external payroll |
+| Employees | 2 | 2.6 | |
+| Field Service/Planning | 9 | 11.7 | Site visits across Canada, worksheets, check-in/out |
+| Attendance | 3 | 3.9 | |
+| Expenses | 6 | 7.8 | Project tagging, re-invoicing |
+| Fleet | 5 | 6.5 | PM cell blank in the screenshot; computed |
+| **Total** | **107** | **139.1** | → **150**, buffer 10.9 → "healthy buffer" sentence |
+
+- An earlier email draft (before her final block) said 125 hours with 11 apps and no Fleet.
+  The final added Fleet and raised Project, Timesheets and Field Service above my benchmarks.
+- **Profile lesson: project-based services firms.** No Inventory/Manufacturing, so weight goes
+  to Project (10), Timesheets (4) and Field Service/Planning (9). The upper end of each
+  range is normal when projects are how the business makes money.
+- Studio customizations are absorbed in the app hours (Sales 17, Purchase 14), not
+  listed as developments. Her risk note says the estimate "accounts for some buffer time" for them.
+- Items she chose for the email (from her JUEA notes):
+  - Risks: **Unclarified requirements** (scope = only column C; anything new is scope
+    creep, judged against MVP/phasing), **Studio customizations** (limited Studio scope,
+    no dev time), **Dashboards** (client builds; BSA trains/supports).
+  - Out of scope: **Inventory, Time Off, email servers, and Odoo Payroll**; **Live GPS
+    tracking of employees or vehicles**.
+  - Not used: the Nethris payroll risk from the SOW header. Odoo Payroll went to out of scope instead.

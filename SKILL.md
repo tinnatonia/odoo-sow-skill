@@ -62,22 +62,28 @@ For every question row, use the matched master entry from `read_sow.py` (check
 
 | Column B says | Column C | Column D |
 |---|---|---|
-| Blank (section never filled in) | Leave blank | Leave blank |
+| Blank, whole section/app never filled in and not in scope | Leave blank | Leave blank |
+| Blank, but the app is in scope | Baseline for that app (employee import, standard invoice report, fleet odometer…) → Yes text, `Standard`; optional feature nobody asked for → `Not in scope.` | as left |
 | "No", "N/A", "None", "Not discussed", "TBD", "unspecified", "Not in scope", or otherwise declines | `Not in scope.` (unless the item is still a baseline or dependency, see style guide) | Blank |
 | Needs the feature and the canned response solves it | Master **Standard 'Yes'** text, verbatim | `Standard` |
 | Simpler/baseline need, unknown, or the "No/Standard" variant fits better | Master **Unknown / No / Standard** text, verbatim | `Standard` |
 | Needs extra info the master gives in Alternate Responses | Chosen response, then a blank line, then the **Alternate** text, verbatim | `Standard` |
 | A **standard** Odoo feature the master has no canned text for (often the "Other requirements" rows), or a canned response that covers only part of a standard need | A short, plain standard solution in the user's voice (see style guide, "Learned from final SOWs"), or a cross-reference to the row that already answers it. Append it after the canned text when both apply. Not green. | `Standard` |
-| Clearly a development/customization | The canned text for the standard part if one applies, otherwise leave C blank. **Fill C green.** Never write a custom or development solution in the SOW. | Blank |
+| Customization that Studio can handle (approval rules, automated follow-ups, report tweaks, extra fields) | Canned text for the standard part, then a short note that Studio only is in scope and details are set at kickoff (see style guide, Groupe SBSE). Not green. | `Customization` |
+| Reporting/dashboard wishes (KPIs, governance dashboards, drill-downs) | Standard reporting canned text + Dashboards canned text (client builds dashboards, BSA trains/supports) + one line per named need. Not green. | `Standard` |
+| Clearly a code development (no Studio path) | The canned text for the standard part if one applies, otherwise leave C blank. **Fill C green.** Never write a custom or development solution in the SOW. | Blank |
 
 Rules:
 - **Never modify canned text.** Only replace explicit placeholders (`COUNTRY`, `___`,
   `________`) with the client's value. Do not trim, reword, merge, or add sentences.
 - Confirm the canned response actually solves the stated requirement. If it only
-  partly does, use it for the standard part and flag the row green.
+  partly does, use it for the standard part and append a short standard line or a
+  `Note:` that sets expectations (what Odoo won't do). Flag green only when the gap
+  needs code development.
 - Never change Columns A/B, rows 1-9, the Phase column (E), or any other tab.
 - If Column C already has content, leave it alone and mention it in chat, unless the
   user says to overwrite.
+  A lone placeholder such as `.` or `-` counts as empty.
 - Do not be verbose and take no creative liberty: no extra notes, tips or
   suggestions in the SOW.
 
@@ -96,9 +102,10 @@ Spot-check a few rows by re-reading the output with `read_sow.py`.
 
 Keep it short and scannable:
 
-1. **Flagged for review (green):** one line per row: `Row N – <short question>: <why>`.
-   If it is a development or customization, add a 1-2 sentence suggested solution
-   for the user to review (this goes in chat only, never in the SOW).
+1. **Flagged for review:** one line per row: `Row N – <short question>: <why>`. List
+   green (code development) rows first, then `Customization` (Studio) rows so the user
+   can check that the Studio scope is realistic. For development, add a 1-2 sentence
+   suggested solution (this goes in chat only, never in the SOW).
 2. **Risks:** anything that threatens success: an aggressive go-live timeline,
    required developments, large data/SKU volumes or historical data imports,
    integrations or third-party apps, multi-company/multi-country, budget sensitivity,

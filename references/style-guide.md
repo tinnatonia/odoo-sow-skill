@@ -91,3 +91,80 @@ The user kept ~95% of the draft unchanged. Corrections:
   payroll tax-forms row; `[STATE]` → state name; answering Phase-2/optional items
   (assets, expenses, payroll) with the Yes text; `Not in scope.` for explicit No/optional-
   out items.
+
+### Groupe SBSE (ANFRA) final, 2026-11-25
+Engineering consulting firm (project-based services, Canada). The user removed **all 13**
+of my green flags and kept no green at all. Main corrections:
+
+- **Studio-level customization → Column D = `Customization`, no green.** Write the canned
+  text (or a short note), say that Studio only is in scope, and leave the details for kickoff.
+  Examples the user wrote:
+  - Approval rules by amount with "whoever gets to it first" approvers → canned Yes text,
+    a blank line, then `BSA Note: Clarify precise requirements at kickoff` (D = `Customization`).
+  - Follow-up reminders (quote not answered, waiting on client info) → `BSA to show client
+    existing email templates, and automatic follow-ups in Accounting app. Odoo can automate
+    SMS/Email outreach on past due invoices at fixed dates.⏎⏎Studio automations in scope to
+    support prompting a follow up. BSA and client to discuss precise approach to solution
+    (…). Studio customization only is in scope.`
+  - SO report "add some of their own things" → `BSA to train on studio modifications of the
+    sales order report, some modifications can be made. This estimation assumes a small
+    number of feasible Studio changes.⏎⏎If there is a large number of changes made, or if
+    changes required are not feasible with Studio, a development may be needed. This
+    estimation does not include extensive customization or customization via development.`
+  Green is now only for real code development, which this SOW had none of.
+- **Reporting/dashboard wishes (governance dashboards, KPIs, drill-downs) are Standard.**
+  Canned standard-reporting text + a blank line + the Dashboards canned text (row "custom
+  reporting needs not replicable from an existing model": `Data from all models can be
+  exported, or opened in Odoo Spreadsheets/Dashboards…Client is responsibile to build any
+  required dashboards…`). In the Sales app, a short `Dashboards app to be used for further
+  reporting needs.` Add specific training lines for named needs: `Include training on
+  creating/reporting on Lost Reasons for CRM opportunities.`; drill-down bill → receipt →
+  PO → `Include training on traceability and connectivity of all related documents through
+  sales, procurement, invoicing, receiving, delivery`.
+- **"Does the client want training on the Dashboards app?" → Yes text** (`BSA to show client
+  how to navigate through Dashboards app and change the date periods…`), not the "create
+  custom dashboards per user" text. The client builds dashboards; the BSA trains and supports.
+- **Partial standard fits get a `Note:` that sets expectations**, then D = `Standard`:
+  - 3 quotes over $2,000 → RFQ comparison text + `Note: Odoo will not require 3 quotes, but
+    will support RFQ comparison, users must follow company guidelines to get 3 quotes for
+    relevant orders.`
+  - Expenses under $500 without approval / flag personal car use → `Note: OOTB, all expenses
+    regardless of amount need to be approved by the assigned manager per Odoo configurations.
+    Odoo is not able to automatically flag when an employee specified they used a personal
+    vehicle. Customization of these features is not included in scope.`
+  - Live GPS / late check-ins → `Live view of GPS employee/vehicle locations is not in scope.
+    Odoo will not report on "late" checkins, however managers will be able to see when
+    employees clocked in/out…`
+- **"Other requirements" rows are answered with standard training lines, not flagged:**
+  - Every PO tied to a project / overhead codes / subcontracting → analytic accounting and
+    project reporting training + subcontracted services that auto-create a PO, tracked to
+    the project/analytic account.
+  - Bank rec / which projects got paid → `BSA to train on Bank Sync, Automated Bank
+    Reconciliation and reconciliation models, as well as reconciliation of multiple
+    projects/payments against a single deposit.` External payroll → add training on
+    manual entries for payroll impacts after payroll runs in the external system.
+- **Multi-part requirements get one short line per part appended** after the canned text
+  (invoices: `Milestone billing in scope, see projects section for more information.` /
+  `Automatic follow up on unpaid invoices.` / credit notes + reconciliation training).
+  Project workflow with milestones → append the OOTB milestone sentence (no customizations).
+  User restrictions by role → append training on personalized filters ("My tasks") and
+  project sharing/task assignment, D = `Standard`.
+  Expenses re-invoiced to the client → `Include training of re-invoicing expenses to a
+  customer, covered natively.`
+- **Timesheets for payroll/costing, not billing:** keep the canned text, add
+  `(if relevant)` after "based on timesheets". Approver reminders: append email-blast
+  training for timesheet due dates. D = `Standard`.
+- **Currency "brought up multicurrency, not confirmed" → Yes (foreign currency) text**, not
+  the single-currency text. A mention of a need without confirmation still counts as in scope.
+- **Blank Column B inside a section that's in scope:** the user did not leave these blank.
+  - Baseline for an app in scope → the Yes text: Employees master data import; standard
+    invoice report (header/footer); Fleet odometer/services; equipment not tracked as a
+    vehicle → `Maintenance app should be installed`.
+  - Optional features nobody asked for (dropship, vendor pricelists, lead times, Time Off,
+    Recruitment, consolidation, out-of-scope list) → `Not in scope.`
+  The "blank → leave blank" rule still applies only to whole sections/apps nobody filled in.
+- **Simple UoM "yes"** → the No/Standard variant (UoM imported with product master data).
+- **Pre-filled placeholders** (a lone `.` or `-` in Column C) count as empty; overwrite them.
+  `write_sow_xlsx.py` now does this.
+- Column D on the mail-plugin and sales-teams rows was left blank by the user. This looks
+  incidental, so keep writing `Standard`.

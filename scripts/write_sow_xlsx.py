@@ -5,7 +5,7 @@ connector is not available).
 Usage: write_sow_xlsx.py SOW.xlsx ANSWERS.json OUT.xlsx [--overwrite]
 
 ANSWERS.json: [{"row": 12, "C": "...", "D": "Standard", "flag": false}, ...]
-  - "C" / "D" are written only into empty cells unless --overwrite.
+  - "C" / "D" are written only into empty cells (or a lone "." / "-") unless --overwrite.
   - "flag": true fills column C of that row green.
 Prints a summary of what was written and what was skipped.
 """
@@ -38,7 +38,8 @@ def main():
             if col not in ans or ans[col] is None:
                 continue
             cell = ws[f"{col}{r}"]
-            if cell.value not in (None, "") and not args.overwrite:
+            placeholder = isinstance(cell.value, str) and cell.value.strip() in ("", ".", "-")
+            if cell.value is not None and not placeholder and not args.overwrite:
                 skipped.append(f"{col}{r}")
                 continue
             cell.value = ans[col]
