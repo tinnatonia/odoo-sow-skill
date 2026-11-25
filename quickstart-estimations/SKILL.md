@@ -30,6 +30,8 @@ items she indicates into the client-facing email. I do not propose hours unless 
 3. Collect the risks / out-of-scope items she indicated (chat or JUEA notes columns),
    word them from the Risks Bank and the filled SOW's context.
 4. Write the email.
+5. If I proposed hours (only when she asks) and she then shares her final block, compare
+   app by app and add an entry to the calibration log in `estimation-method.md`.
 
 ## Inputs to collect (ask only for what's missing)
 - AE name
