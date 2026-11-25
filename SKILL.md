@@ -106,3 +106,8 @@ Keep it short and scannable:
    Where a "Risks Bank" entry fits, reuse its wording so the user can paste it.
 3. **Notes:** rows you could not match confidently, pre-filled cells you skipped,
    and where the output is (sheet link or file path).
+
+## Next step
+After Julia reviews the filled SOW and does her estimation math, the
+`quickstart-estimations` skill (folder `quickstart-estimations/` in this repo) writes the
+estimation email. Keep the Step 5 risk list handy; she picks which risks go in it.
