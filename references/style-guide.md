@@ -168,3 +168,29 @@ of my green flags and kept no green at all. Main corrections:
   `write_sow_xlsx.py` now does this.
 - Column D on the mail-plugin and sales-teams rows was left blank by the user. This looks
   incidental, so keep writing `Standard`.
+
+### Thread Climbing final, 2026-11-30
+Wholesale distributor (climbing holds, 1 company, 2 users, dropship + stock + backorders).
+The user kept almost everything. Corrections:
+
+- **Alternate responses are opt-in. Only add one when the client's requirement directly asks
+  for it.** Margins row ("Do they want to use margin calculations?" → Yes): write only the
+  Yes text (`Margins are now toggled ON by default…If Invoice Margin Analysis is a
+  requirement, enable this in settings.`). Do **not** append the Alternate (`Enable Margins…
+  Note that when using Dropshipping the margin will reflect the average / FIFO / standard
+  cost…`), even when dropshipping is in scope elsewhere. Use it only if the client asks
+  about dropship margins specifically.
+- **A plain "No" gets `Not in scope.`, not a "No"-flavoured Alternate.** Inventory approvals →
+  No → `Not in scope.` (not `Only inventory administrators can post inventory adjustments
+  with standard access rights.`).
+- **Automation with no connector → no green.** Write the standard manual workaround, a blank
+  line, then a scope note, and set D = `Standard`. The user's wording (automate sending
+  vendor orders into the vendor's own Odoo + export PO lines per brand):
+  `BSA to train client on filtering purchase order lines by vendor and exporting them to
+  Excel for upload to manufacturer portals.⏎⏎Automation of sending these orders may require
+  additional customization and custom code. This is not currently included in scope, BSA
+  and client to discuss OOTB options vs potential for customization.`
+  The development still goes in the chat report as a flag/risk, just not green in the SOW.
+- **Column D blank on "No" rows answered with a default statement** (custom email templates →
+  No → `Default email templates to be used. No customization is in scope.`, D blank). Same as
+  the earlier rule: D blank when nothing is configured.
