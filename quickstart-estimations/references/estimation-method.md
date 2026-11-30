@@ -41,14 +41,14 @@ lot from the benchmarks below, flag it to her, don't fix it.
 ## Per-app benchmarks (base hours, column D, before × 1.3)
 | App | Typical | Range | Drivers seen in notes |
 |---|---|---|---|
-| Purchase | 12–14 | 6–17 | Higher with approvals, landed costs, certifications |
-| Inventory | 15 | 8–35 | 20–25 with large SKU counts (10k), multi-step, many locations; 35 = 4-company group |
+| Purchase | 12–14 | 6–17 | Higher with approvals, landed costs, certifications; 16 with dropship + backorders + PO export per vendor + a requested PO automation (Thread Climbing) |
+| Inventory | 15 | 8–35 | 15 for 1 warehouse + new locations + large SKU import (Thread Climbing); 20–25 with large SKU counts (10k), multi-step, many locations; 35 = 4-company group |
 | Sales | 15 | 5–22 | 17 with Studio SO-report changes + follow-up automations (SBSE); 20 with webform/eComm/Shopify; 22 with Amazon connector; connectors counted in Sales |
-| Accounting | 25–28 | 15–35 | 25 for single-company books, even with unconfirmed multi-currency, milestone billing, bank rec and credit notes (SBSE); 15–20 phase 2 / light; 30–35 complex |
+| Accounting | 25–28 | 15–35 | 28 for single-company wholesale migrating off QuickBooks with payment tracking (Thread Climbing); 25 for single-company books, even with unconfirmed multi-currency, milestone billing, bank rec and credit notes (SBSE); 15–20 phase 2 / light; 30–35 complex |
 | CRM | 5–8 | 4–12 | 5 minimum for light CRM (often Phase 2); 7 with lost reasons + mail plugin + department teams (SBSE); 10–12 with website/web form |
 | Barcode | 5 | 3–6 | 6 with RFID |
 | Quality | 5–6 | 5–12 | 10–12 with heavy certification/quality requirements |
-| Manufacturing | 30 | 5–40 | 5 = BoM/subcontracting only; 35–40 = MPS or full shop floor |
+| Manufacturing | 30 | 5–40 | 5 = BoM/subcontracting only; 8 = Kit BOMs only, with a scope caveat line (Thread Climbing); 35–40 = MPS or full shop floor |
 | Invoicing | 8 | 5–10 | Used instead of Accounting |
 | Project | 5–6 | 4–10 | 10 when projects are the core of the business: several department workflows, milestones, budget vs actual, portal sharing (SBSE) |
 | Timesheets | 2–3 | 2–4 | 4 with weekly approvals, reminders and a payroll export (SBSE) |
@@ -152,3 +152,29 @@ Canada). 1 company, no phasing, no development. Payroll stays in Nethris. Julia'
   - Out of scope: **Inventory, Time Off, email servers, and Odoo Payroll**; **Live GPS
     tracking of employees or vehicles**.
   - Not used: the Nethris payroll risk from the SOW header. Odoo Payroll went to out of scope instead.
+
+### Thread Climbing – SAGUI (2026-11-30)
+Wholesale distributor of climbing holds/volumes (5 brands), 1 company, 2 users, Boulder CO.
+Stock + made-to-order dropship + backorders, Excel order-form import, migrating off QuickBooks.
+No phasing, no development. Julia's block (screenshot), every PM cell = base × 1.3:
+
+| App | Base | × 1.3 | Note |
+|---|---|---|---|
+| Purchase | 16 | 20.8 | Dropship + backorders + PO-line export per brand; requested PO automation into a vendor's Odoo (not in scope) |
+| Inventory | 15 | 19.5 | 1 warehouse, adding locations, large SKU import |
+| Barcode | 5 | 6.5 | |
+| CRM | 6 | 7.8 | Gyms vs home-wall customers |
+| Sales | 17 | 22.1 | Excel order-form import to create SOs, partial shipments, tracking emails |
+| Accounting | 28 | 36.4 | QuickBooks migration, payment tracking |
+| Manufacturing | 8 | 10.4 | `**only in scope to support Kit BOMs` → caveat line under the app in the email |
+| **Total** | **95** | **123.5** | → **125**, buffer 1.5 → "no buffer" sentence |
+
+- **Profile lesson: wholesale distribution.** Purchase (16) and Sales (17) sit at the top of
+  their ranges because of the dropship/backorder/order-import flows; Accounting 28 with a
+  QuickBooks migration. Kit BOMs get a small Manufacturing line (8), not 5.
+- Items she chose for the email (JUEA notes):
+  - Risk: **Automated sending of POs outside the database**: full automation needs a
+    development; BSA trains on OOTB import/export/send; true automation explored and estimated
+    separately if required. (Matches the SOW row 24 note.)
+  - Out of scope: **Customization via code/development**.
+  - Not used: the SOW header risks (large SKU import, QuickBooks migration).
