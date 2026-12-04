@@ -1,5 +1,13 @@
 # SOW style guide (learned from the user's Sample SOWs 1-4)
 
+> **OVERRIDING RULE (user, 2026-12-03): Column C contains ONLY master canned text, verbatim**
+> (fill explicit placeholders such as COUNTRY / ___ only). Do not append your own sentences,
+> notes, cross-references ("see row X"), Studio notes, "Note:" expectation lines, or
+> "may require customization" lines. If the requirement in Column B has items the canned text
+> does not cover, write the canned text, **fill C green** (D blank), and list the uncovered
+> items in the chat report. Where the sections below say to write a short standard sentence,
+> append a Note, or use D = `Customization` instead of green, this rule wins.
+
 ## What the samples show
 - About 85% of filled Column C cells are canned responses copied **verbatim** from
   the master (Standard 'Yes' or Unknown/No/Standard). The rest are short client-specific

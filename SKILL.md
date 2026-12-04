@@ -75,6 +75,7 @@ For every question row, use the matched master entry from `read_sow.py` (check
 | Clearly a code development (no Studio path) | The canned text for the standard part if one applies, otherwise leave C blank. **Fill C green.** Never write a custom or development solution in the SOW. | Blank |
 
 Rules:
+- **OVERRIDE (user, 2026-12-03): Column C holds ONLY master canned text, verbatim.** No own sentences, notes, cross-references, Studio notes or "may require customization" lines, even where the table above says to write or append them. If Column B asks for anything the canned text doesn't cover, write the canned text, fill C green (D blank), and list the uncovered items in chat.
 - **Never modify canned text.** Only replace explicit placeholders (`COUNTRY`, `___`,
   `________`) with the client's value. Do not trim, reword, merge, or add sentences.
 - Confirm the canned response actually solves the stated requirement. If it only
