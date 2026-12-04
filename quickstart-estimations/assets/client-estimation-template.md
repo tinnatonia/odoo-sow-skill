@@ -17,6 +17,18 @@ Barcode - *Training and Support*
 Dashboards - *Training and Support*
    ← Kickoff through last app line = ONE block, line breaks only
 
+Phased version (replaces the block above):
+
+**[XX] Company - [N] Phases - [XX] Hours**   ← bold, larger font
+Phase 1: [XX] Hours
+*Project Kickoff*
+*Project Management*
+[Phase 1 apps]
+Phase 2: [XX] Hours
+*Project Management*
+[Phase 2 apps]
+   ← Project Management opens EVERY phase; Kickoff only in Phase 1
+
 Out of Scope Items:
 - **[App/Workflow]** is considered out of scope.
    (If none: single bullet "None identified")

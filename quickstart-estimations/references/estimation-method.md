@@ -68,8 +68,10 @@ lot from the benchmarks below, flag it to her, don't fix it.
 | Products, Events | 10 | — | single data points |
 
 ## Email patterns from the sent samples (beyond the template)
-- Phased: under the bold breakdown line, add `Phase 1: XX Hours` and list that phase's
-  apps, then `Phase 2: XX Hours` and its apps. Phase hours are shown; app hours never.
+- Phased: under the bold breakdown line, add `Phase 1: XX Hours`, then *Project Kickoff*,
+  *Project Management* and that phase's apps; then `Phase 2: XX Hours`, *Project Management*
+  and its apps (Project Management opens every phase; Kickoff only Phase 1). Phase hours
+  are shown (rounded to 25s, summing to the total); app hours never.
 - Developments: breakdown line becomes
   `1 Company - No Phasing Indicated - 4 Developments - 500 Hours`, and each development is
   listed after the apps as `Development: <Name> (est. XX Hours)`. Development hours are the
@@ -178,3 +180,45 @@ No phasing, no development. Julia's block (screenshot), every PM cell = base × 
     separately if required. (Matches the SOW row 24 note.)
   - Out of scope: **Customization via code/development**.
   - Not used: the SOW header risks (large SKU import, QuickBooks migration).
+
+### Tanvi Foods USA (2026-12-04)
+Frozen-snack wholesale importer (goods from a related company in India, 40–45 days in transit,
+ownership passes at the vendor bill), 1 company, 12 employees, 6 warehouses plus third-party cold
+storage, own truck deliveries, payroll in 6 states. No phasing was requested; Julia **proposed
+phasing** herself. Julia's block (screenshot), every PM cell = base × 1.3:
+
+| App | Phase | Mine | Julia | Lesson |
+|---|---|---|---|---|
+| Purchase | 1 | 16 | 17 | Ownership at the bill + vendor approval + INR + landed costs → 17 |
+| Inventory | 1 | 20 | 20 | ✓ In-transit + 6 warehouses + cold storage justifies 20 |
+| Barcode | 1 | 5 | 5 | ✓ |
+| Quality | 1 | 5 | 5 | ✓ |
+| CRM | 1 | 7 | **10** | 4 teams + location assignment + plugin + team reporting → 10, even without a web form |
+| Sales | 1 | 18 | 18 | ✓ Truck sales/field invoicing absorbed in 18 |
+| Accounting | 1 | 32 | **35** | Avalara + INR + analytics + budgets + assets + loans = top of the range (35) |
+| Dashboards | 1 | 3 | 2 | Training only → 2 |
+| Employees | 2 | 2 | **5** | Not "always 2": 5 here with Appraisals + Recruitment alongside (flagged to Julia) |
+| Attendance | 2 | 3 | 3 | ✓ |
+| Time Off | 2 | 4 | 4 | ✓ |
+| Expenses | 2 | 6 | 5 | |
+| Appraisals | 2 | 5 | 5 | ✓ |
+| Recruitment | 2 | 5 | 5 | ✓ |
+| Payroll (6 states) | 2 | 25 | **30** | Multi-state payroll goes above the 25 ceiling: 30 for 6 states |
+| Marketing (Email, SMS, Social, Automation) | 2 | 14 | 15 | |
+| **Totals** | | **170 / 221** | **184 / 239.2** | → **250** (P1 145.6, P2 93.6), buffer 10.8 → "healthy buffer" sentence |
+
+- Grand total rounded only (239.2 → 250); phases not rounded separately in her sheet.
+- **Phasing lesson:** with a large scope and a 6–8 month timeline, Julia proposes phasing:
+  Phase 1 = operations + Accounting + CRM + Dashboards, Phase 2 = HR suite + Payroll + Marketing.
+  This matches the split I suggested in chat.
+- I was 14 base hours low overall, mostly CRM (+3), Accounting (+3), Employees (+3), Payroll (+5).
+  Lean to the top of the ranges when the apps' complexity drivers stack up.
+- Item she chose for the email (JUEA notes): Risk **Large scope project / phasing**: no phasing
+  requested, but suggest the phasing outlined in the estimation; client/BSA sync at kickoff to
+  confirm.
+- **Final email Julia sent (2026-12-04):** phase hours shown as `Phase 1: 150 Hours` /
+  `Phase 2: 100 Hours` (grand total 250 split into multiples of 25, even though the sheet only
+  rounded the grand total). Project Management repeated at the top of Phase 2. She added a
+  personal line ("Thanks for clarifying and confirming that info!") and wrote the risk in first
+  person ("I suggest the phasing…"). Phase 2 Payroll label carries the states.
+

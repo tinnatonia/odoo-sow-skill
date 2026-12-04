@@ -53,6 +53,10 @@ items she indicates into the client-facing email. I do not propose hours unless 
    - > 10 hrs → "healthy amount of buffer" sentence
 5. **Breakdown line** (`XX Company - Phases - Hours`): bold, larger font than surrounding lines.
 6. *Project Kickoff* and *Project Management*: always italic (not underlined).
+   - **Phased estimations:** each phase gets a `Phase N: XX Hours` line (rounded, multiple of 25,
+     summing to the total; when the sheet only rounds the grand total, split it into
+     multiples of 25 and confirm with Julia). *Project Kickoff* + *Project Management* open
+     **Phase 1**; *Project Management* also opens **every later phase** (Kickoff only in Phase 1).
 7. App labels:
    - Barcode and Dashboards → `App - *Training and Support*`
    - All other apps → `App - *Implementation and Training*`
