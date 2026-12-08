@@ -38,6 +38,14 @@ lot from the benchmarks below, flag it to her, don't fix it.
   Grace phase 2 58.5 → 50). Propose the next multiple of 25 and let her confirm.
 - Buffer = rounded − calculated. ≤ 0 or < 5 → "no buffer" sentence.
 
+## When Julia asks me to propose hours (rule set 2026-12-07)
+- Size every app from **Julia's Odoo solutions (Column C)**, not the client requirements
+  (Column B). A big client wish list with a standard C answer is estimated as standard.
+- Then compare B against C row by row. Any client requirement that C neither solves, marks
+  "Not in scope", nor marks "scoped/estimated separately" is **flagged in chat** for her review
+  (row + what is missing). Flags add no hours and never go in the email unless she says so.
+- Phase apps per Column C. If B gives a phase that C does not mention, flag it.
+
 ## Per-app benchmarks (base hours, column D, before × 1.3)
 | App | Typical | Range | Drivers seen in notes |
 |---|---|---|---|
@@ -222,3 +230,78 @@ phasing** herself. Julia's block (screenshot), every PM cell = base × 1.3:
   personal line ("Thanks for clarifying and confirming that info!") and wrote the risk in first
   person ("I suggest the phasing…"). Phase 2 Payroll label carries the states.
 
+
+### Galaxy Therapeutics – HHEA (2026-12-07)
+Medical device manufacturer (brain aneurysm implants), 1 company, Milpitas CA, FDA 21 CFR Part 11 /
+ISO 13485, QuickBooks Online migration, international distributors. Delivery-block dev scoped
+separately (not in total). Julia sent a screenshot; every PM cell = base × 1.3. My first proposal
+sized from Column B (client asks); she then set the rule to size from Column C. Compared against
+my Column C proposal:
+
+| App | Phase | Mine (C-based) | Julia | Lesson |
+|---|---|---|---|---|
+| Purchase | 1 | 14 | 15 | |
+| Inventory | 1 | 18 | **20** | Lots + serials + expiry/FEFO + quarantine + approvals + intl carriers → 20 |
+| Quality | 1 | 8 | **10** | Regulated (FDA/ISO) quality → 10 even with standard C answers |
+| Manufacturing | 1 | 30 | **25** | Shop floor + sub-BoMs + subcontracting, low volume, ~25 components → 25 |
+| PLM | 1 | 5 | 5 | ✓ |
+| Sales | 1 | 16 | 18 | Pricelists + down payments + Studio approvals → 18 |
+| Accounting | 1 | 28 | **33** | QBO migration + analytics + budgets + assets + lease + WIP, audit-ready → 33 |
+| Repairs | 1 | 5 | 5 | ✓ |
+| Employees | 1 | 2 | 2 | ✓ |
+| Email Servers | 1 | 5 | **12** | Per-user addresses (~8 users) + aliases → 12, far above the 2–8 benchmark |
+| Dashboards | 1 | 2 | 3 | |
+| Barcode | 2 | 5 | 5 | ✓ |
+| CRM | 2 | 6 | **8** | Light CRM + plugin + Outlook calendar → 8 |
+| Expenses | 2 | 5 (P1) | 5 (**P2**) | "Possibly" expenses go to Phase 2 |
+| **Totals** | | **149 / 193.7** | **166 / 215.8** | P1 148/192.4 → 200, P2 18/23.4 → 25; total 225, buffer 9.2 → "small buffer" |
+
+- Phases rounded separately in her sheet (200 + 25 = 225).
+- I was 17 base hours low; biggest gaps Email Servers (+7), Accounting (+5), Manufacturing (−5).
+
+### reUse Innovations – ARELL (2026-12-08)
+Wastewater treatment design-build firm (permitting, engineering, construction, operations), 1 company,
+20 salaried employees. Milestone + progress billing with 5% retainage (NetSuite failed at this), project
+budgets, commissions on amount paid, Sign, Quote Calculator. No Odoo Payroll (IN/PA). Julia's block
+(screenshot), every PM cell = base × 1.3:
+
+| App | Phase | Mine | Julia | Lesson |
+|---|---|---|---|---|
+| Purchase | 1 | 12 | **7** | Purchase is mostly "Not in scope" rows; project/subcontract POs and vendor bills only → 7 |
+| CRM | 1 | 8 | 8 | ✓ Alias + Studio fields + plugin |
+| Sales | 1 | 18 | 18 | ✓ Templates, calculator, Quote Builder, commissions, Sign, Stripe |
+| Project | 1 | 10 | 10 | ✓ Project-based business |
+| Timesheets | 1 | 3 | 3 | ✓ |
+| Employees | 2 | 2 | 2 (**P1**) | She moved Employees to Phase 1 (SOW said Phase 2) |
+| Accounting | 2 | 28 | 26 | Budgets + retainage workaround + bank sync, no assets/loans → 26 |
+| Attendance | 2 | 2 | 3 | Export-only attendance still 3 |
+| Time Off | 2 | 3 | 4 | Time Off at 4 again (see Super Bird) |
+| Expenses | 2 | 6 | 5 | Company-card journals don't push past 5 |
+| **Totals** | | **92 / 119.6** | **86 / 111.8** | P1 48/62.4 → 75, P2 38/49.4 → 50 (phases rounded separately); 125, buffer 13.2 → "healthy buffer" |
+
+- She kept Accounting in Phase 2 despite my phasing flag.
+- **Profile lesson:** when most Purchase rows are "Not in scope", size Purchase at the bottom of the range (7).
+- Items she chose for the email (JUEA notes): Risk **Progress billing and retainage "from day one"**
+  (set expectations; needs configuration, testing, validation, training; OOTB solutions per SOW).
+  Out of scope: **Payroll**, **Field Service**, **Automatic invoice generation and lien waiver tracking**,
+  **Customization via code**.
+
+### United Automation – MLIP (2026-12-08)
+Industrial engineering/installation firm, New Hampshire, 1 company, 18 users, no inventory. Time-and-material,
+fixed-price milestone and mixed projects billed against customer POs; parts resold at a markup. No phasing.
+Julia's block (screenshot), every PM cell = base × 1.3:
+
+| App | Mine | Julia | Lesson |
+|---|---|---|---|
+| Purchase | 8 | **9** | Mostly "Not in scope" rows, but project POs + Studio PO-number field → 9 |
+| Sales | 16 | 16 | ✓ |
+| Accounting | 26 | 26 | ✓ Analytics by customer PO + bank sync + NACHA/Wise |
+| Project | 10 | 10 | ✓ |
+| Timesheets | 4 | 4 | ✓ |
+| Employees | 2 | 2 | ✓ |
+| Time Off | 4 | 4 | ✓ |
+| Expenses | 6 | 6 | ✓ |
+| **Totals** | **76 / 98.8** | **77 / 100.1** | → **100** (rounded down 0.1) → "no buffer" sentence |
+
+- Out of scope (JUEA notes): timesheet report grouped by employee (dev), Avalara, available-funds
+  calculated fields (dev). Both devs also go in Risks ("not included in this estimation / estimated separately").
