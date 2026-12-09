@@ -5,6 +5,8 @@ Two Claude Code skills for Odoo presales:
   using the Master Canned Responses file.
 - `quickstart-estimations` (folder `quickstart-estimations/`) turns the JUEA estimation
   numbers into the client-facing estimation email for the AE.
+- `dev-spec` (folder `dev-spec/`) turns a Sales Business Case (WHAT / WHY / WHEN / WHERE /
+  API Docs) into the BA Functional specification (HOW, AS IS, TO BE) of a dev request.
 
 Workflow: Claude fills the SOW → you review and modify it → you do the estimation math
 in the JUEA sheet → Claude writes the estimation email.
@@ -14,6 +16,7 @@ in the JUEA sheet → Claude writes the estimation email.
 ```
 git clone https://github.com/tinnatonia/odoo-sow-skill ~/.claude/skills/odoo-sow
 ln -s ~/.claude/skills/odoo-sow/quickstart-estimations ~/.claude/skills/quickstart-estimations
+ln -s ~/.claude/skills/odoo-sow/dev-spec ~/.claude/skills/dev-spec
 ```
 
 The skill reads its source files from `~/Desktop/SOW-Skill/`:
